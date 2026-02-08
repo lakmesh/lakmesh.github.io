@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+.italianno-regular {
+  font-family: "Italianno", cursive;
+  font-weight: 400;
+  color:white;
+  font-style: normal;
+}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{margin:0; background-image: url("data/bg.jpg");;overflow:hidden}
+
+/* Pages */
+.page{
+  display:none;
+  width:100vw;height:100vh;
+  padding:100px;text-align:center;
+}
+.page.active{display:block}
+
+/* Buttons */
+button{
+  padding:12px 24px;
+  border:none;border-radius:25px;
+  background:#ff4d6d;color:white;
+  font-size:40px;
+  cursor:pointer;margin-top:0px;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* Page 1 */
+#typeText{
+  font-size:100px;
+  color:#ffffff;
+  max-width:1000px;
+  margin:0px auto;
+  line-height:1.6;
+}
+
+/* Page 2 */
+.timeline img{
+  width:200px;height:200px;
+  border-radius:15px;margin:10px;
+  display:none;
+}
+
+
+
+/* Page 3 – Treasure */
+.treasures{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:80px;
+  margin:20px auto;
+}
+.treasures.dim .box:not(.zoom){
+  opacity:.3;filter:blur(2px);
+}
+.box{
+  padding:30px 0px;
+  background:#a3a09e;
+  border-radius:18px;
+  cursor:pointer;
+  position:relative;
+  transition:.6s;
+}
+.box.zoom{transform:scale(1.3);z-index:10}
+
+/* Chest */
+.chest{
+  width:120px;height:50px;
+  background:#8b5a2b;
+  border-radius:0 0 10px 10px;
+  margin:10px auto;
+  position:relative;
+  box-shadow:0 0 15px gold;
+  animation:glow 2s infinite alternate;
+}
+.chest::before{
+  content:'';
+  position:absolute;
+  top:-25px;left:0;
+  width:100%;height:25px;
+  background:#663303;
+  border-radius:10px 10px 0 0;
+  transform-origin:bottom;
+  transition:.6s;
+}
+.lock{
+  width:18px;height:18px;
+  background:gold;
+  border-radius:4px;
+  position:absolute;
+  top:14px;left:50%;
+  transform:translateX(-50%);
+  transition:.4s;
+}
+.box.open .chest::before{transform:rotateX(70deg)}
+.box.open .lock{transform:translateX(-50%) translateY(25px) scale(0)}
+
+@keyframes glow{
+  from{box-shadow:0 0 10px gold}
+  to{box-shadow:0 0 22px gold}
+}
+
+/* Sparkles */
+.sparkles span{
+  position:absolute;
+  font-size:18px;
+  animation:spark 1.5s forwards;
+}
+@keyframes spark{
+  to{
+    transform:translate(
+      calc(-60px + 120px * var(--x)),
+      calc(-80px + 160px * var(--y))
+    ) scale(0);
+    opacity:0;
+  }
+}
+
+/* Ticket */
+.ticket{
+  display:none;
+  margin:30px auto;
+  padding:20px;
+  width:400px;
+  background:white;
+  border:2px dashed #ff4d6d;
+  border-radius:15px;
+   --r: 30px; 
+     -webkit-mask:
+        radial-gradient(circle var(--r) at top left,     transparent 98%, black 100%),
+        radial-gradient(circle var(--r) at top right,    transparent 98%, black 100%),
+        radial-gradient(circle var(--r) at bottom right, transparent 98%, black 100%),
+        radial-gradient(circle var(--r) at bottom left,  transparent 98%, black 100%);
+      -webkit-mask-size: 51% 51%;
+      -webkit-mask-position: top left, top right, bottom right, bottom left;
+      -webkit-mask-repeat: no-repeat;
+}
+.qr{
+  width:200px;height:40px;
+  background:repeating-linear-gradient(
+    90deg,#000,#000 4px,#fff 4px,#fff 8px);
+  margin:10px auto;
+}
+
+/* Page 4 – Envelope */
+.envelope{
+  width:500px;height:100px;
+  background:#a3a09e;
+  border-top: 100px solid #1277c4;
+  border-right: 150px solid #C4DFF0;
+  border-bottom: 100px solid #C4DFF0;
+  border-left: 150px solid #a4d4f2;
+  z-index: 3;
+  margin:10px auto;
+  position:relative;
+  cursor:pointer;border-radius:8px;
+}
+
+/* Notebook Letter */
+.letter{
+  position:absolute;
+  top:60px;left:50%;
+  transform:translateX(-50%);
+  width:470px;
+  padding:18px 15px 18px 35px;
+  background:
+    repeating-linear-gradient(
+      white,
+      white 22px,
+      #cfd8dc 23px
+    );
+  border-radius:6px;
+  border-left:3px solid #ff4d6d;
+  box-shadow:0 6px 15px rgba(0,0,0,.2);
+  font-family:'Courier New',monospace;
+  font-size:20px;
+  line-height:22px;
+  opacity:0;
+  transition:.9s;
+}
+.letter.show{
+  top:-240px;
+  opacity:1;
+}
+
+/* Page 5 */
+#yesBtn{font-size:18px}
+#noBtn{background:#aaa}
+
+.petals span{
+  position:absolute;
+  top:-20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+.thankyou{
+  position:absolute;
+  top:60%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#ff4d6d;
+  display:none;
+}
+.test{
+position:absolute;
+top:65%;
+left:42%;
+  display: flex;
+   justify-content: space-between; 
+  width: 700px;
+  transition: width 1s;
+  height:200px
+}
+.leftl{
+  float:left;
+}
+.rightr{
+    float:right;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Music & Sound -->
+<audio id="bgMusic" loop>
+  <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-dream-493.mp3">
+</audio>
+<audio id="chestSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.wav">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <div id="typeText" class="italianno-regular " style="font-size:70px"></div>
+  <button id="p1Next"  disabled onclick="go(2)"><f class="italianno-regular">Lets Begin 💌</f></button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page " id="p2">
+  <f class="italianno-regular" style="font-size:100px;">Our journey so far 💞</f>
+  <div class="timeline">
+    <img src="data/1.jpg">
+    <img src="data/2.jpg">
+    <img src="data/3.jpg">
+    <img src="data/4.jpg">
+    <img src="data/5.jpg">
+  </div>
+  <button id="p2Next"  disabled onclick="go(3)"><f class="italianno-regular">Next ⏳</f></button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+ <f class="italianno-regular" style="font-size:100px;">Pick a Treasure my love🎁</f>
+<div class="treasures">
+  <div class="box" onclick="openBox(this,'🎬 Movie Night')">
+    <div class="chest"><div class="lock"></div></div>
+    <div class="sparkles"></div>
+    <div class="idea italianno-regular" style="font-size:25px;color:black"></div>
+  </div>
+  <div class="box" onclick="openBox(this,'🍽️ Romantic Dinner')">
+    <div class="chest"><div class="lock"></div></div>
+    <div class="sparkles"></div>
+    <div class="idea italianno-regular" style="font-size:25px;color:black"></div>
+  </div>
+  <div class="box" onclick="openBox(this,'🚗 Long Drive')">
+    <div class="chest"><div class="lock"></div></div>
+    <div class="sparkles"></div>
+    <div class="idea italianno-regular" style="font-size:25px;color:black"></div>
+  </div>
+  <div class="box" onclick="openBox(this,'🎁 Surprise Gift')">
+    <div class="chest"><div class="lock"></div></div>
+    <div class="sparkles"></div>
+    <div class="idea italianno-regular" style="font-size:25px;color:black"></div>
+  </div>
+</div>
+
+<div class="ticket" id="ticket">
+🎟️ <b>Your Ticket is Confirmed</b><br>
+📅 14 Feb 2026
+<div class="qr"></div>
+</div>
+
+<button id="p3Next"  disabled onclick="go(4)"><f class="italianno-regular">Next 💕</f></button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+ <f class="italianno-regular" style="font-size:100px;">A Letter for You 💌</f>
+<div class="envelope" onclick="openLetter()">
+  <div class="letter" id="letter">
+प्रिय ! लिखकर..... नीचे लिख दूं नाम तुम्हारा,
+कुछ जगह बीच में छोड़
+नीचे लिख दूं सदा तुम्हारा !!
+लिखा बीच में क्या ? ये तुमको पढ़ना है !
+कागज़ पर मन की भाषा का अर्थ समझना है !
+जो भी अर्थ निकलोगे तुम वो मुझको स्वीकार
+झुके नैन... मौन अधर... या कोरा कागज़, अर्थ सभी का प्यार ||❤️
+  </div>
+</div>
+<button id="p4Next" disabled onclick="go(5)"><f class="italianno-regular">Next 💘</f></button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+ <f class="italianno-regular" style="font-size:100px;">Will You Be My Valentine? 💖</f><br>
+<button class="italianno-regular" id="yesBtn" onclick="yes()">YES 💝</button>
+<button class="italianno-regular" id="noBtn" onclick="no()">NO 😜</button>
+<div class="petals" id="petals"></div>
+<div class="thankyou italianno-regular" id="thankyou" style="font-size:50px;">
+Smart Choice love🌸💖
+</div>
+<div class="test" id="ff">
+    <img id ="ttl" class="leftl" src="data/6.png">
+    <img id ="se" class="rightr" src="data/7.png">
+</div>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+  if(n===2)showPhotos();
+}
+
+/* Typewriter */
+const msg="Hi Aishwarya, welcome to LHU. As you’re currently the first ( and only ) member, we’ll proceed with your onboarding.Hope you are excited";
+let i=0;
+const typer=setInterval(()=>{
+  typeText.innerHTML+=msg[i++];
+  if(i===msg.length){
+    clearInterval(typer);
+    p1Next.disabled=false;
+  }
+},60);
+
+/* Timeline */
+function showPhotos(){
+  const imgs=document.querySelectorAll('.timeline img');
+  imgs.forEach((img,i)=>{
+    setTimeout(()=>{
+      img.style.display='inline-block';
+      if(i===imgs.length-1)p2Next.disabled=false;
+    },i*700);
+  });
+}
+
+/* Treasure */
+let chosen=false;
+function openBox(box,text){
+  if(chosen)return;
+  chosen=true;
+  document.querySelector('.treasures').classList.add('dim');
+  box.classList.add('zoom');
+  bgMusic.volume=0;bgMusic.play();
+  let v=0;
+  const fade=setInterval(()=>{
+    if(v>=0.6)clearInterval(fade);
+    bgMusic.volume=v+=0.05;
+  },200);
+
+  for(let i=0;i<20;i++){
+    const s=document.createElement('span');
+    s.innerHTML='✨';
+    s.style.setProperty('--x',Math.random());
+    s.style.setProperty('--y',Math.random());
+    box.querySelector('.sparkles').appendChild(s);
+    setTimeout(()=>s.remove(),1500);
+  }
+
+  setTimeout(()=>{
+    box.classList.add('open');
+    chestSound.play();
+    box.querySelector('.idea').innerHTML=text;
+    ticket.style.display='block';
+    p3Next.disabled=false;
+  },600);
+}
+
+/* Letter */
+function openLetter(){
+  letter.classList.add('show');
+  p4Next.disabled=false;
+}
+
+/* Valentine */
+let size=18;
+function no(){
+  size+=8;
+  yesBtn.style.fontSize=size+'px';
+}
+function yes(){
+  for(let i=0;i<45;i++){
+    const s=document.createElement('span');
+    s.innerHTML='🌸';
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=3+Math.random()*3+'s';
+    petals.appendChild(s);
+  }
+  thankyou.style.display='block';
+  ff.style.width='0px';
+  
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
